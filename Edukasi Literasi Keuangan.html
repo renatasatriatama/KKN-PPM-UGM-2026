@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayo Belajar Menabung! 🐷💰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8EC;
+    --teal:#0B6E4F;
+    --teal-dark:#075038;
+    --mango:#FFB100;
+    --coral:#FF6F61;
+    --sky:#4CC9F0;
+    --ink:#3B2F2F;
+    --card:#FFFFFF;
+    --line:#F0E4CE;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Nunito',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2',cursive;
+    color:var(--teal-dark);
+    margin:0;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px;}
+
+  /* ===== Progress bar sticky ===== */
+  #progressbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--teal);
+    color:#fff;
+    padding:10px 16px;
+    display:flex;align-items:center;gap:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+  }
+  #progressbar .coin-icon{
+    width:34px;height:34px;flex:none;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));
+    animation:wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+  #progressbar .ptext{font-family:'Baloo 2';font-weight:700;font-size:15px;white-space:nowrap;}
+  #progressbar .pbar{flex:1;height:12px;background:rgba(255,255,255,.25);border-radius:20px;overflow:hidden;}
+  #progressbar .pfill{height:100%;width:0%;background:var(--mango);border-radius:20px;transition:width .5s ease;}
+
+  /* ===== Nav tabs ===== */
+  nav{
+    max-width:920px;margin:18px auto 0;padding:0 20px;
+    display:flex;gap:8px;overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav button{
+    font-family:'Baloo 2';font-weight:600;font-size:14px;
+    background:#fff;border:2px solid var(--line);color:var(--teal-dark);
+    padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:.2s;
+  }
+  nav button.active{background:var(--coral);border-color:var(--coral);color:#fff;}
+  nav button:hover{transform:translateY(-2px);}
+
+  /* ===== Hero ===== */
+  header.hero{
+    max-width:920px;margin:24px auto 10px;padding:0 20px;
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  }
+  header.hero .htext{flex:1;min-width:240px;}
+  header.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;}
+  header.hero p{font-size:17px;font-weight:600;color:#5b4b3a;margin-top:10px;}
+  header.hero svg{width:180px;height:180px;flex:none;}
+
+  /* ===== Sections ===== */
+  section{display:none;padding:30px 0 10px;}
+  section.active{display:block;animation:fadein .4s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .card{
+    background:var(--card);border-radius:var(--radius);
+    padding:22px 24px;margin-bottom:18px;
+    box-shadow:0 4px 0 var(--line);
+    border:2px solid var(--line);
+  }
+  .card h2{font-size:24px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+  .card p, .card li{font-size:16px;line-height:1.65;}
+  .eyebrow{
+    font-family:'Baloo 2';font-weight:700;font-size:13px;color:var(--coral);
+    text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;display:block;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  .pill-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;}
+  .pill-list li{
+    background:#FFF3DD;border-radius:14px;padding:12px 14px;
+    display:flex;gap:10px;align-items:flex-start;font-weight:700;color:#5b4b3a;
+  }
+  .pill-list li span.ico{font-size:22px;}
+
+  /* buttons */
+  .btn{
+    font-family:'Baloo 2';font-weight:700;font-size:15px;
+    background:var(--teal);color:#fff;border:none;border-radius:14px;
+    padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 var(--teal-dark);
+    transition:.15s;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-dark);}
+  .btn.coral{background:var(--coral);box-shadow:0 4px 0 #c94a3f;}
+  .btn.coral:active{box-shadow:0 1px 0 #c94a3f;}
+  .btn.sky{background:var(--sky);box-shadow:0 4px 0 #2f9fc0;color:#04324a;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  /* sort game */
+  #itemPool{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;min-height:50px;}
+  .item-chip{
+    background:#fff;border:2px solid var(--sky);border-radius:12px;
+    padding:8px 14px;font-weight:800;font-family:'Baloo 2';cursor:pointer;
+    display:flex;align-items:center;gap:6px;user-select:none;transition:.15s;
+  }
+  .item-chip:hover{transform:scale(1.05);}
+  .buckets{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;}
+  @media(max-width:640px){.buckets{grid-template-columns:1fr;}}
+  .bucket{
+    border:3px dashed var(--line);border-radius:16px;min-height:150px;
+    padding:14px;background:#FFFDF7;
+  }
+  .bucket h3{font-size:17px;margin-bottom:8px;}
+  .bucket.need{border-color:var(--teal);}
+  .bucket.want{border-color:var(--coral);}
+  .feedback{font-family:'Baloo 2';font-weight:700;margin-top:10px;min-height:24px;}
+  .feedback.ok{color:var(--teal);}
+  .feedback.no{color:var(--coral);}
+
+  /* simulator */
+  .sim-row{margin:16px 0;}
+  .sim-row label{font-family:'Baloo 2';font-weight:700;display:block;margin-bottom:6px;}
+  input[type=range]{width:100%;accent-color:var(--coral);}
+  .sim-out{
+    display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;
+  }
+  .sim-stat{
+    background:#EFF9F3;border-radius:14px;padding:14px 18px;flex:1;min-width:150px;text-align:center;
+    border:2px solid #cdeadb;
+  }
+  .sim-stat .num{font-family:'Baloo 2';font-size:26px;color:var(--teal-dark);font-weight:800;}
+  .sim-stat .lbl{font-size:13px;font-weight:700;color:#5b4b3a;}
+  #goalSelect{
+    font-family:'Nunito';font-weight:700;padding:8px 12px;border-radius:10px;border:2px solid var(--line);
+  }
+  .piggy-wrap{display:flex;justify-content:center;margin:14px 0;}
+  #simPiggy{width:150px;}
+
+  /* quiz */
+  .quiz-q{margin-bottom:22px;}
+  .quiz-q h3{font-size:17px;margin-bottom:10px;font-family:'Baloo 2';}
+  .quiz-opts{display:grid;gap:8px;}
+  .quiz-opt{
+    text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;
+    padding:10px 14px;cursor:pointer;font-weight:700;font-family:'Nunito';transition:.15s;
+  }
+  .quiz-opt:hover{border-color:var(--sky);}
+  .quiz-opt.correct{background:#E6F7EC;border-color:var(--teal);}
+  .quiz-opt.wrong{background:#FDEAE8;border-color:var(--coral);}
+  .quiz-opt[disabled]{cursor:default;}
+  #quizResult{
+    text-align:center;padding:18px;display:none;
+  }
+  #quizResult h2{font-size:26px;}
+
+  /* certificate */
+  #certCard{
+    border:6px double var(--mango);text-align:center;padding:36px 20px;
+    background:linear-gradient(180deg,#fffdf6,#fff7e6);
+  }
+  #certCard .certTitle{font-family:'Baloo 2';font-size:28px;color:var(--teal-dark);}
+  #certName{
+    font-family:'Baloo 2';font-size:30px;color:var(--coral);border:none;border-bottom:3px dashed var(--coral);
+    background:transparent;text-align:center;width:80%;max-width:360px;padding:6px;margin:14px 0;
+  }
+  #certName:focus{outline:none;}
+  .certNote{font-size:14px;color:#8a7860;font-style:italic;}
+
+  footer{
+    text-align:center;color:#a0906f;font-size:13px;margin-top:30px;font-weight:700;
+    line-height:1.8;
+  }
+  footer .footer-main{font-family:'Baloo 2';font-size:14px;color:#5b4b3a;}
+  footer .footer-sub{font-size:12.5px;color:#a0906f;}
+  .navBtnRow{display:flex;justify-content:space-between;margin-top:18px;gap:10px;flex-wrap:wrap;}
+
+  /* ===== Watermark ===== */
+  #watermark{
+    position:fixed;
+    bottom:14px;right:14px;
+    background:rgba(255,255,255,.85);
+    border:2px solid var(--line);
+    border-radius:14px;
+    padding:7px 14px;
+    font-family:'Baloo 2';
+    font-size:11.5px;
+    line-height:1.35;
+    color:var(--teal-dark);
+    text-align:right;
+    box-shadow:0 3px 8px rgba(0,0,0,.1);
+    z-index:40;
+    pointer-events:none;
+  }
+  #watermark b{color:var(--coral);}
+  @media(max-width:640px){
+    #watermark{font-size:10px;padding:5px 10px;bottom:8px;right:8px;}
+  }
+  @media print{
+    #watermark{position:absolute;}
+    #progressbar, nav{display:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progressbar">
+  <svg class="coin-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFD54A" stroke="#B8860B" stroke-width="2"/><text x="20" y="27" font-size="18" text-anchor="middle" fill="#8a5a00" font-family="Baloo 2" font-weight="700">Rp</text></svg>
+  <span class="ptext" id="coinCountText">Koin Pengetahuan: 0</span>
+  <div class="pbar"><div class="pfill" id="pfill"></div></div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <svg viewBox="0 0 200 200">
+      <ellipse cx="100" cy="120" rx="80" ry="60" fill="#FF9FB2"/>
+      <ellipse cx="100" cy="120" rx="80" ry="60" fill="none" stroke="#c9536b" stroke-width="4"/>
+      <circle cx="45" cy="95" r="16" fill="#FF9FB2" stroke="#c9536b" stroke-width="4"/>
+      <ellipse cx="150" cy="75" rx="10" ry="14" fill="#FF9FB2" stroke="#c9536b" stroke-width="4"/>
+      <ellipse cx="130" cy="65" rx="9" ry="13" fill="#FF9FB2" stroke="#c9536b" stroke-width="4"/>
+      <circle cx="130" cy="105" r="5" fill="#5c2233"/>
+      <rect x="90" y="82" width="30" height="8" rx="4" fill="#c9536b"/>
+      <path d="M60 150 q40 30 80 0" stroke="#c9536b" stroke-width="4" fill="none"/>
+      <circle cx="60" cy="170" r="8" fill="#c9536b"/>
+      <circle cx="140" cy="170" r="8" fill="#c9536b"/>
+    </svg>
+    <div class="htext">
+      <span class="eyebrow">Kelas Literasi Keuangan</span>
+      <h1>Ayo Belajar Menabung Bersama!</h1>
+      <p>Yuk kenalan sama uang, belajar bedain kebutuhan dan keinginan, dan coba simulasi menabung sampai jadi juara nabung! 🐷🪙</p>
+    </div>
+  </header>
+
+  <nav id="tabNav">
+    <button data-tab="uang" class="active">1. Apa itu Uang?</button>
+    <button data-tab="butuh">2. Butuh vs Ingin</button>
+    <button data-tab="kenapa">3. Kenapa Menabung?</button>
+    <button data-tab="cara">4. Cara Menabung</button>
+    <button data-tab="sim">5. Simulasi Nabung</button>
+    <button data-tab="kuis">6. Kuis Seru</button>
+    <button data-tab="sertifikat">7. Sertifikat</button>
+  </nav>
+
+  <!-- ===================== SECTION 1 ===================== -->
+  <section id="uang" class="active">
+    <div class="card">
+      <h2>💵 Apa Itu Uang?</h2>
+      <p>Dahulu kala, orang belum punya uang. Kalau mau dapat barang, mereka <b>saling tukar barang</b>. Ini disebut <b>barter</b>. Contohnya, petani tukar beras dengan ikan dari nelayan.</p>
+      <p>Tapi barter itu susah, lho! Kalau petani mau ikan tapi nelayannya tidak butuh beras, ya tidak jadi tukar-menukar. Karena itu, manusia menciptakan <b>uang</b> supaya jual-beli jadi lebih mudah.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>🧩 Fungsi Uang</h2>
+        <ul class="pill-list">
+          <li><span class="ico">🛒</span> Alat tukar untuk membeli barang dan jasa</li>
+          <li><span class="ico">📏</span> Alat untuk mengukur nilai suatu barang</li>
+          <li><span class="ico">🏦</span> Alat untuk menyimpan kekayaan (ditabung)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>🪙 Jenis Uang</h2>
+        <ul class="pill-list">
+          <li><span class="ico">🪙</span> Uang <b>logam</b> (koin) untuk nilai kecil</li>
+          <li><span class="ico">💵</span> Uang <b>kertas</b> untuk nilai lebih besar</li>
+          <li><span class="ico">📱</span> Uang <b>elektronik</b> / e-wallet untuk bayar digital</li>
+        </ul>
+      </div>
+    </div>
+    <div class="navBtnRow"><span></span><button class="btn coral" onclick="goTab('butuh')">Lanjut ke Materi 2 ➜</button></div>
+  </section>
+
+  <!-- ===================== SECTION 2: GAME KEBUTUHAN VS KEINGINAN ===================== -->
+  <section id="butuh">
+    <div class="card">
+      <h2>🎯 Kebutuhan vs Keinginan</h2>
+      <p><b>Kebutuhan</b> adalah hal yang benar-benar harus kita punya supaya bisa hidup dan belajar dengan baik, misalnya makanan dan seragam sekolah.</p>
+      <p><b>Keinginan</b> adalah hal yang menyenangkan tapi sebenarnya boleh ditunda atau tidak harus dibeli sekarang, misalnya mainan baru.</p>
+      <p>Klik setiap kartu di bawah ini, lalu masukkan ke kotak <b>Kebutuhan</b> atau <b>Keinginan</b> yang menurutmu benar!</p>
+      <div id="itemPool"></div>
+      <div class="buckets">
+        <div class="bucket need"><h3>✅ Kebutuhan</h3><div id="needBox"></div></div>
+        <div class="bucket want"><h3>✨ Keinginan</h3><div id="wantBox"></div></div>
+      </div>
+      <div class="feedback" id="sortFeedback"></div>
+      <div class="navBtnRow">
+        <button class="btn sky" onclick="resetSort()">Ulangi Permainan</button>
+        <button class="btn coral" onclick="goTab('kenapa')">Lanjut ke Materi 3 ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 3 ===================== -->
+  <section id="kenapa">
+    <div class="card">
+      <h2>🌟 Kenapa Kita Harus Menabung?</h2>
+      <ul class="pill-list">
+        <li><span class="ico">🚲</span> Supaya bisa membeli barang impian, seperti sepeda baru</li>
+        <li><span class="ico">🚑</span> Sebagai dana cadangan kalau ada keperluan mendadak</li>
+        <li><span class="ico">🎓</span> Membantu meraih cita-cita di masa depan, misalnya sekolah lebih tinggi</li>
+        <li><span class="ico">💪</span> Melatih diri jadi anak yang disiplin dan sabar</li>
+        <li><span class="ico">🎁</span> Bisa berbagi ke orang lain saat sudah punya tabungan</li>
+      </ul>
+    </div>
+    <div class="navBtnRow"><span></span><button class="btn coral" onclick="goTab('cara')">Lanjut ke Materi 4 ➜</button></div>
+  </section>
+
+  <!-- ===================== SECTION 4 ===================== -->
+  <section id="cara">
+    <div class="card">
+      <h2>🐷 Cara Menabung yang Baik</h2>
+      <ul class="pill-list">
+        <li><span class="ico">1️⃣</span> Sisihkan sebagian uang saku setiap hari, walaupun sedikit</li>
+        <li><span class="ico">2️⃣</span> Simpan uang di celengan atau buku tabungan di bank/sekolah</li>
+        <li><span class="ico">3️⃣</span> Catat setiap uang yang kamu tabung supaya tahu jumlahnya</li>
+        <li><span class="ico">4️⃣</span> Tentukan tujuan menabung, misalnya untuk membeli sepatu baru</li>
+        <li><span class="ico">5️⃣</span> Tetap sabar dan konsisten, jangan tergoda jajan berlebihan</li>
+      </ul>
+    </div>
+    <div class="navBtnRow"><span></span><button class="btn coral" onclick="goTab('sim')">Lanjut ke Simulasi ➜</button></div>
+  </section>
+
+  <!-- ===================== SECTION 5: SIMULATOR ===================== -->
+  <section id="sim">
+    <div class="card">
+      <h2>🧮 Simulasi Menabung</h2>
+      <p>Coba atur berapa uang yang kamu sisihkan setiap hari dan berapa lama kamu menabung. Lihat celenganmu terisi!</p>
+
+      <div class="piggy-wrap">
+        <svg id="simPiggy" viewBox="0 0 200 160">
+          <ellipse cx="100" cy="100" rx="80" ry="55" fill="#FFC94A" stroke="#B8860B" stroke-width="4"/>
+          <circle cx="45" cy="78" r="15" fill="#FFC94A" stroke="#B8860B" stroke-width="4"/>
+          <circle cx="130" cy="100" r="5" fill="#7a4e00"/>
+          <rect x="88" y="65" width="26" height="7" rx="3" fill="#B8860B"/>
+          <path d="M55 130 q45 28 90 0" stroke="#B8860B" stroke-width="4" fill="none"/>
+          <circle cx="55" cy="148" r="7" fill="#B8860B"/>
+          <circle cx="145" cy="148" r="7" fill="#B8860B"/>
+        </svg>
+      </div>
+
+      <div class="sim-row">
+        <label>Uang yang ditabung per hari: <span id="dailyVal">Rp1.000</span></label>
+        <input type="range" id="dailyRange" min="500" max="5000" step="500" value="1000">
+      </div>
+      <div class="sim-row">
+        <label>Lama menabung: <span id="daysVal">14 hari</span></label>
+        <input type="range" id="daysRange" min="7" max="60" step="1" value="14">
+      </div>
+      <div class="sim-row">
+        <label>Barang impianmu:</label>
+        <select id="goalSelect">
+          <option value="15000">Es krim favorit — Rp15.000</option>
+          <option value="35000">Buku cerita — Rp35.000</option>
+          <option value="75000">Mainan kecil — Rp75.000</option>
+          <option value="300000">Sepeda baru — Rp300.000</option>
+          <option value="1000000">Tablet belajar — Rp1.000.000</option>
+        </select>
+      </div>
+
+      <div class="sim-out">
+        <div class="sim-stat"><div class="num" id="totalSaved">Rp14.000</div><div class="lbl">Total Tabungan</div></div>
+        <div class="sim-stat"><div class="num" id="goalStatus">🙂</div><div class="lbl">Status Tujuan</div></div>
+      </div>
+    </div>
+    <div class="navBtnRow"><span></span><button class="btn coral" onclick="goTab('kuis')">Lanjut ke Kuis Seru ➜</button></div>
+  </section>
+
+  <!-- ===================== SECTION 6: QUIZ ===================== -->
+  <section id="kuis">
+    <div class="card">
+      <h2>📝 Kuis Seru: Uji Pengetahuanmu!</h2>
+      <div id="quizArea"></div>
+      <div id="quizResult">
+        <h2 id="quizResultTitle"></h2>
+        <p id="quizResultDesc"></p>
+        <button class="btn coral" onclick="goTab('sertifikat')">Ambil Sertifikat ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 7: CERTIFICATE ===================== -->
+  <section id="sertifikat">
+    <div class="card" id="certCard">
+      <div class="certTitle">🏆 Sertifikat Penabung Cerdas 🏆</div>
+      <p>Diberikan kepada:</p>
+      <input type="text" id="certName" placeholder="Tulis namamu di sini">
+      <p>Atas keberhasilannya menyelesaikan Kelas Literasi Keuangan dan mengumpulkan<br>
+      <b><span id="certCoins">0</span> Koin Pengetahuan</b> 🪙</p>
+      <p class="certNote">Teruslah menabung dan menjadi anak yang cerdas mengelola uang!</p>
+      <div class="navBtnRow" style="justify-content:center;margin-top:20px;">
+        <button class="btn sky" onclick="window.print()">🖨️ Cetak Sertifikat</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-main">KKN-PPM UGM Mapai Pangandaran</div>
+    <div class="footer-sub">
+      Pemateri: Renata Satriatama Ranukumbolo<br>
+      Desa Batukaras &amp; Kertayasa, Kec. Cijulang, Kab. Pangandaran, Jawa Barat<br>
+      SD Negeri 1 Batukaras
+    </div>
+    <div class="footer-sub" style="margin-top:8px;">Dibuat untuk membantu adik-adik SD belajar literasi keuangan dan kebiasaan menabung sejak dini 💚</div>
+  </footer>
+</div>
+
+<div id="watermark">
+  KKN-PPM UGM<br><b>Mapai Pangandaran</b>
+</div>
+
+<script>
+/* ---------- NAV ---------- */
+const tabs = document.querySelectorAll('nav button');
+const sections = document.querySelectorAll('section');
+function goTab(id){
+  tabs.forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+  sections.forEach(s=>s.classList.toggle('active', s.id===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+tabs.forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+
+/* ---------- COIN / PROGRESS SYSTEM ---------- */
+let coins = 0;
+const maxCoins = 13; // 8 dari game sortir + 5 dari kuis
+function addCoin(n){
+  coins += n;
+  if(coins>maxCoins) coins = maxCoins;
+  document.getElementById('coinCountText').textContent = 'Koin Pengetahuan: ' + coins;
+  document.getElementById('pfill').style.width = Math.min(100,(coins/maxCoins)*100) + '%';
+  document.getElementById('certCoins').textContent = coins;
+}
+
+/* ---------- SECTION 2: SORTING GAME ---------- */
+const items = [
+  {name:'Nasi & Sayur', type:'need', ico:'🍚'},
+  {name:'Seragam Sekolah', type:'need', ico:'👕'},
+  {name:'Buku Pelajaran', type:'need', ico:'📚'},
+  {name:'Air Minum', type:'need', ico:'💧'},
+  {name:'Mainan Robot', type:'want', ico:'🤖'},
+  {name:'Es Krim', type:'want', ico:'🍦'},
+  {name:'Gadget Terbaru', type:'want', ico:'📱'},
+  {name:'Permen', type:'want', ico:'🍬'},
+];
+let sortedCount = 0;
+function buildPool(){
+  const pool = document.getElementById('itemPool');
+  pool.innerHTML='';
+  document.getElementById('needBox').innerHTML='';
+  document.getElementById('wantBox').innerHTML='';
+  document.getElementById('sortFeedback').textContent='';
+  sortedCount = 0;
+  items.forEach((it,idx)=>{
+    const chip = document.createElement('div');
+    chip.className='item-chip';
+    chip.innerHTML = it.ico+' '+it.name;
+    chip.onclick = ()=>askBucket(it, chip);
+    pool.appendChild(chip);
+  });
+}
+function askBucket(it, chip){
+  chip.style.pointerEvents='none';
+  chip.style.opacity='0.4';
+  // ask user choice via two buttons appended briefly - simpler: use confirm-style inline buttons
+  const fb = document.getElementById('sortFeedback');
+  fb.className='feedback';
+  fb.innerHTML = 'Menurutmu, "'+it.name+'" itu apa? '+
+    '<button class="btn" style="padding:6px 12px;font-size:13px;margin-left:8px;" onclick="checkAnswer(\''+it.name+'\',\''+it.type+'\',\'need\')">Kebutuhan</button> '+
+    '<button class="btn coral" style="padding:6px 12px;font-size:13px;" onclick="checkAnswer(\''+it.name+'\',\''+it.type+'\',\'want\')">Keinginan</button>';
+  chip.dataset.answered='pending';
+  window._currentChip = chip;
+  window._currentItem = it;
+}
+function checkAnswer(name, correctType, guess){
+  const fb = document.getElementById('sortFeedback');
+  const boxId = correctType==='need' ? 'needBox' : 'wantBox';
+  const box = document.getElementById(boxId);
+  const el = document.createElement('div');
+  el.className='item-chip';
+  el.style.marginBottom='6px';
+  const it = window._currentItem;
+  el.innerHTML = it.ico+' '+it.name;
+  box.appendChild(el);
+  if(window._currentChip) window._currentChip.remove();
+
+  if(guess===correctType){
+    fb.className='feedback ok';
+    fb.textContent = '✅ Benar! "'+name+'" memang termasuk '+(correctType==='need'?'kebutuhan':'keinginan')+'. +1 Koin!';
+    addCoin(1);
+  } else {
+    fb.className='feedback no';
+    fb.textContent = '❌ Belum tepat. "'+name+'" sebenarnya termasuk '+(correctType==='need'?'kebutuhan':'keinginan')+'. Yuk coba lagi di kartu lain!';
+  }
+  sortedCount++;
+  if(sortedCount===items.length){
+    setTimeout(()=>{
+      fb.className='feedback ok';
+      fb.textContent += ' 🎉 Semua kartu selesai disortir! Hebat!';
+    },300);
+  }
+}
+function resetSort(){ buildPool(); }
+buildPool();
+
+/* ---------- SECTION 5: SIMULATOR ---------- */
+const dailyRange = document.getElementById('dailyRange');
+const daysRange = document.getElementById('daysRange');
+const goalSelect = document.getElementById('goalSelect');
+function fmtRupiah(n){ return 'Rp' + n.toLocaleString('id-ID'); }
+function updateSim(){
+  const daily = parseInt(dailyRange.value);
+  const days = parseInt(daysRange.value);
+  const goal = parseInt(goalSelect.value);
+  const total = daily*days;
+  document.getElementById('dailyVal').textContent = fmtRupiah(daily);
+  document.getElementById('daysVal').textContent = days + ' hari';
+  document.getElementById('totalSaved').textContent = fmtRupiah(total);
+
+  const statusEl = document.getElementById('goalStatus');
+  if(total>=goal){
+    statusEl.textContent = '🎉 Tercapai!';
+  } else {
+    const remaining = goal-total;
+    const extraDays = Math.ceil(remaining/daily);
+    statusEl.textContent = 'Kurang '+extraDays+' hari lagi';
+  }
+  // isi celengan secara visual (skala tinggi ellipse berdasarkan progres ke goal)
+  const pct = Math.min(1, total/goal);
+  const piggyBody = document.querySelectorAll('#simPiggy ellipse')[0];
+  const fillColor = pct>=1 ? '#8CD98C' : '#FFC94A';
+  piggyBody.setAttribute('fill', fillColor);
+}
+[dailyRange,daysRange,goalSelect].forEach(el=>el.addEventListener('input',updateSim));
+updateSim();
+
+/* ---------- SECTION 6: QUIZ ---------- */
+const quizData = [
+  {
+    q:'Mengapa dahulu orang melakukan barter?',
+    opts:['Karena belum ada uang','Karena barter lebih cepat','Karena dilarang pakai uang'],
+    correct:0
+  },
+  {
+    q:'Manakah yang termasuk KEBUTUHAN?',
+    opts:['Mainan baru','Seragam sekolah','Permen kesukaan'],
+    correct:1
+  },
+  {
+    q:'Apa manfaat menabung sejak dini?',
+    opts:['Uang jadi cepat habis','Melatih disiplin dan bisa meraih tujuan','Tidak ada manfaatnya'],
+    correct:1
+  },
+  {
+    q:'Sebaiknya uang tabungan disimpan di...',
+    opts:['Dibiarkan tercecer di mana saja','Celengan atau buku tabungan','Diberikan semua ke teman'],
+    correct:1
+  },
+  {
+    q:'Jika ingin membeli sepeda seharga Rp300.000, sebaiknya kamu...',
+    opts:['Menabung sedikit demi sedikit setiap hari','Meminta dibelikan tanpa menabung','Tidak usah membeli sepeda'],
+    correct:0
+  },
+];
+let quizScore = 0;
+let quizAnswered = 0;
+function buildQuiz(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML='';
+  quizScore = 0; quizAnswered = 0;
+  document.getElementById('quizResult').style.display='none';
+  quizData.forEach((q,qi)=>{
+    const qDiv = document.createElement('div');
+    qDiv.className='quiz-q';
+    qDiv.innerHTML = '<h3>Soal '+(qi+1)+': '+q.q+'</h3>';
+    const optsDiv = document.createElement('div');
+    optsDiv.className='quiz-opts';
+    q.opts.forEach((opt,oi)=>{
+      const b = document.createElement('button');
+      b.className='quiz-opt';
+      b.textContent = opt;
+      b.onclick = ()=>answerQuiz(qDiv, oi, q.correct, optsDiv);
+      optsDiv.appendChild(b);
+    });
+    qDiv.appendChild(optsDiv);
+    area.appendChild(qDiv);
+  });
+}
+function answerQuiz(qDiv, chosen, correct, optsDiv){
+  const btns = optsDiv.querySelectorAll('.quiz-opt');
+  btns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===correct) b.classList.add('correct');
+    if(i===chosen && chosen!==correct) b.classList.add('wrong');
+  });
+  if(chosen===correct){ quizScore++; addCoin(1); }
+  quizAnswered++;
+  if(quizAnswered===quizData.length){
+    setTimeout(showQuizResult, 400);
+  }
+}
+function showQuizResult(){
+  const res = document.getElementById('quizResult');
+  res.style.display='block';
+  const title = document.getElementById('quizResultTitle');
+  const desc = document.getElementById('quizResultDesc');
+  title.textContent = 'Skor kamu: '+quizScore+' dari '+quizData.length;
+  if(quizScore===quizData.length){
+    desc.textContent = 'Luar biasa! Kamu benar-benar Penabung Cerdas! 🏆';
+  } else if(quizScore>=3){
+    desc.textContent = 'Bagus sekali! Sedikit lagi kamu jadi ahli menabung! 👍';
+  } else {
+    desc.textContent = 'Tetap semangat belajar ya, coba baca lagi materinya! 💪';
+  }
+}
+buildQuiz();
+</script>
+</body>
+</html>
